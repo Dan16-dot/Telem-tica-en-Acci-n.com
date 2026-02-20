@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación GPS - Telemática</title>
+    <style>
+        :root {
+            --space: #0f172a;
+            --earth: #1e293b;
+            --signal: #38bdf8;
+            --accent: #f43f5e;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        h1 { text-align: center; color: var(--space); border-bottom: 2px solid var(--signal); padding-bottom: 10px; }
+
+        /* --- ANIMACIÓN DEL GPS --- */
+        .gps-animation {
+            height: 300px;
+            background: var(--space);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 4px solid #334155;
+        }
+
+        /* Satélite */
+        .satellite {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            z-index: 10;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, -10px); }
+        }
+
+        /* Señal de radio (Ondas) */
+        .signal-wave {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--signal), transparent);
+            animation: transmit 2s infinite;
+        }
+
+        @keyframes transmit {
+            0% { height: 0; opacity: 1; }
+            100% { height: 200px; opacity: 0; }
+        }
+
+        /* El Móvil / Usuario */
+        .user-device {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+        }
+
+        /* El Mapa (Fondo animado) */
+        .map-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(#1e293b 1px, transparent 1px),
+                linear-gradient(90deg, #1e293b 1px, transparent 1px);
+            background-size: 40px 40px;
+            top: 0; left: 0;
+            animation: moveMap 10s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes moveMap {
+            from { transform: translateY(0); }
+            to { transform: translateY(-40px); }
+        }
+
+        /* --- EXPLICACIÓN PASO A PASO --- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--signal);
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: scale(1.05);
+            background: #eff6ff;
+        }
+
+        .label {
+            font-weight: bold;
+            color: var(--signal);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>GPS: Telemática en Acción</h1>
+
+    <div class="gps-animation">
+        <div class="map-grid"></div>
+        <div class="satellite">🛰️</div>
+        <div class="signal-wave"></div>
+        <div class="signal-wave" style="animation-delay: 1s;"></div>
+        <div class="user-device">📱</div>
+        
+        <div style="position: absolute; bottom: 10px; right: 10px; color: #4ade80; font-size: 12px; font-family: monospace;">
+            STATUS: Recibiendo datos...<br>
+            FEEDBACK: OK
+        </div>
+    </div>
+
+    <div class="steps">
+        <div class="step-card">
+            <span class="label">1. ENTRADA</span>
+            Los satélites envían coordenadas exactas al móvil (Comunicación).
+        </div>
+        <div class="step-card">
+            <span class="label">2. PROCESO</span>
+            El servidor analiza el tráfico de miles de usuarios (Manejo de Información).
+        </div>
+        <div class="step-card">
+            <span class="label">3. SALIDA</span>
+            El GPS sugiere una ruta más rápida para evitar el atasco (Acción de Control).
+        </div>
+        <div class="step-card">
+            <span class="label">4. FEEDBACK</span>
+            Si cambias de calle, el sistema mide tu nueva posición y corrige el tiempo (Cibernética).
+        </div>
+    </div>
+
+    <p style="text-align: center; margin-top: 20px; font-style: italic; color: #64748b;">
+        "La cibernética es el arte de mantener el rumbo mediante la corrección constante."
+    </p>
+</div>
+
+</body>
+</html>
